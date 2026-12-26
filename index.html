@@ -12,7 +12,6 @@
     <link rel="preload" href="./assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="./assets/css/styles.css" />
     <link rel="icon" href="./assets/icons/mark.svg" />
-    <link rel="stylesheet" href="./assets/css/portfolio.css" />
     <meta property="og:title" content="Divyanshu Sharma — Software Engineer" />
     <meta property="og:type" content="website" />
     <meta property="og:description" content="Explore software projects, integration diagrams and engineering notes from Jaipur." />
@@ -193,7 +192,7 @@
             </ul>
           </article>
           <article>
-            <h3 class="tag"><span aria-hidden="true">◎</span> Now</h3>
+            <h3 class="tag" id="now"><span aria-hidden="true">◎</span> Now</h3>
             <ul class="now">
               <li><b>Building</b> cloud services and third-party integrations.</li>
               <li><b>Exploring</b> how AI agents turn specs into tests.</li>
@@ -293,7 +292,7 @@
         <small>02A — Career highlights</small>
         <h2 id="highlights-title">Awards &amp; <span>recognition</span></h2>
         <div class="award-panel">
-          <svg viewBox="0 0 80 88" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3">
+          <svg width="76" viewBox="0 0 80 88" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3">
             <path d="M19 9h42v17c0 18-12 28-21 28S19 44 19 26ZM19 16H6q0 24 18 24m37-24h13q0 24-18 24M40 54v14m-14 1h28l5 9H21z"/>
             <path fill="currentColor" stroke="none" d="m40 17 4 9 10 1-8 7 2 10-8-5-9 5 3-10-8-7 10-1z"/>
           </svg>
@@ -433,16 +432,19 @@
       <section id="architecture">
         <small>03A — System design</small>
         <h2>Inside the <span>projects</span></h2>
-        <label for="system">Explore a workflow</label>
-        <select id="system"></select>
-        <button id="inspect" class="action">Read case study →</button>
-        <div id="diagram">
+        <div id="workflow-controls" hidden>
+          <label for="system">Explore a workflow</label>
+          <select id="system"></select>
+          <button id="inspect" class="action">Read case study →</button>
+        </div>
+        <div id="diagram" hidden>
           <h3 id="question"></h3>
           <div id="flow" role="group" aria-label="Select a stage"></div>
           <p id="stage" aria-live="polite"></p>
           <small>Design considerations</small>
           <p id="trade"></p>
         </div>
+        <p id="workflow-summary">In HRMS, recruiters use an ASP.NET service to store and retrieve candidate résumés in Azure Blob Storage. <a href="#projects">Browse all projects ↑</a></p>
       </section>
       <section id="skills">
         <small>04 — Skills</small>
@@ -988,5 +990,13 @@
     <script src="./assets/js/carousels.js"></script>
     <script src="./assets/js/network.js"></script>
     <script src="./assets/js/island.js"></script>
+    <script>
+      if (["localhost", "127.0.0.1"].includes(location.hostname) &&
+          document.querySelector("#workflow-controls").hidden) {
+        document.querySelector("#workflow-summary").append(
+          " Local preview missing scripts. Restart the server with npm run preview and refresh this page."
+        );
+      }
+    </script>
   </body>
 </html>
