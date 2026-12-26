@@ -1334,14 +1334,12 @@ summary {
   overflow-wrap: anywhere;
 }
 #repositories {
-  flex-wrap: nowrap;
-  overflow-x: auto;
   min-height: 56px;
   align-items: start;
 }
 #repositories a {
-  flex: none;
-  white-space: nowrap;
+  max-width: 100%;
+  line-height: 1.4;
 }
 #events { min-height: 3.4em; }
 @media (max-width: 440px) {
