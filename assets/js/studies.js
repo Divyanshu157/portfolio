@@ -124,4 +124,7 @@
     dialog.showModal();
   }
   render(0);
+  document.querySelector("#workflow-summary").hidden = true;
+  document.querySelector("#workflow-controls").hidden = false;
+  document.querySelector("#diagram").hidden = false;
 })();

@@ -8,7 +8,6 @@ const routes = new Map([
   ["/cv.html", "text/html"],
   ["/assets/js/studies.js", "text/javascript"],
   ["/assets/js/tools.js", "text/javascript"],
-  ["/assets/css/portfolio.css", "text/css"],
   ["/assets/fonts/inter.woff2", "font/woff2"],
   ["/assets/fonts/space-grotesk.woff2", "font/woff2"],
   ["/assets/images/jaipur.jpg", "image/jpeg"],

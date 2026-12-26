@@ -2,8 +2,11 @@
 
 Open `index.html` directly in a browser. No installation or build is required.
 
-For a local preview, run `node scripts/serve.cjs` from this directory and open
-[the portfolio](http://127.0.0.1:8080/). Stop the server with Ctrl+C.
+For a local preview, run `npm run preview` from this directory with Node.js 22
+and open [the portfolio](http://127.0.0.1:8080/). Stop the server with Ctrl+C.
+After pulling updates, stop any older preview process before starting this
+command. Watch mode reloads the server when its route list changes. Refresh
+the browser after pulling to load the new assets.
 
 Run `node test.cjs` to check the kite duel’s scoring, cuts and win/loss conditions.
 

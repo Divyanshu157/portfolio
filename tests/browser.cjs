@@ -48,6 +48,14 @@ let browser;
     if (overflow.some((v) => v > 1)) errors.push("Overflow " + width);
   }
   await page.setViewportSize({ width: 1280, height: 900 });
+  const layouts = await page.evaluate(() => {
+    const style = selector => getComputedStyle(document.querySelector(selector));
+    return [style("#impact").display, style(".client-work").display,
+      style(".award-panel svg").width, style("#notes details").paddingTop];
+  });
+  assert.deepEqual(layouts, ["grid", "grid", "76px", "22px"]);
+  assert(await page.locator("#workflow-controls").isVisible());
+  assert(await page.locator("#workflow-summary").isHidden());
   await page.addScriptTag({ path: require.resolve("axe-core/axe.min.js") });
   for (const mode of ["dark", "light"]) {
     if (mode === "light") await page.click("#theme");
@@ -126,6 +134,21 @@ let browser;
       () => document.documentElement.scrollWidth <= innerWidth + 1,
     ),
   );
+  // Test a first visit with smooth scrolling before any lower section is visible.
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({width, height: 850});
+    await page.goto("http://127.0.0.1:8189/?first=" + width);
+    await page.evaluate(() => document.fonts.ready);
+    if (width < 960) await page.click("#toggle");
+    await page.click("#links a[href='#proof']");
+    await page.waitForFunction(() => {
+      const proof = document.getElementById("proof");
+      const inset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+      return Math.abs(proof.getBoundingClientRect().top - inset) <= 2 &&
+        document.querySelector("nav .active").hash === "#proof";
+    });
+  }
+  await page.setViewportSize({width:320,height:750});
   await page.click("#toggle");
   await page.click("#links a[href='#skills']");
   await page.locator(".skill-filters button").nth(1).click();
@@ -138,6 +161,11 @@ let browser;
   await page.locator("#repositories a").first().waitFor();
   await delayed.abort();
   await page.locator("#events").filter({hasText:"unavailable"}).waitFor();
+  await page.route("**/studies.js", route => route.abort());
+  await page.goto("http://127.0.0.1:8189/?missing-script");
+  assert(await page.locator("#workflow-controls").isHidden());
+  assert(await page.locator("#diagram").isHidden());
+  assert.match(await page.innerText("#workflow-summary"), /npm run preview/);
   await page.goto("http://127.0.0.1:8189/cv.html");
   assert.equal(await page.innerText("h1"), "Divyanshu Sharma");
   assert.deepEqual(errors, []);
