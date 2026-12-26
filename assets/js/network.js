@@ -6,17 +6,17 @@
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   let dots = [];
   let pointer = null;
-  let frame, lastTime, linkDistance;
+  let frame, lastTime, linkDistance, width, height, resumeTimer;
 
   function resize() {
-    const width = canvas.clientWidth;
-    const height = canvas.clientHeight;
-    const ratio = Math.min(devicePixelRatio, 2);
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    const ratio = Math.min(devicePixelRatio, 1.25);
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     const spacing = width < 700 ? 84 : 110;
-    const count = Math.min(170, Math.ceil(width * height / (spacing * spacing)));
+    const count = Math.min(100, Math.ceil(width * height / (spacing * spacing)));
     linkDistance = spacing * 1.45;
     dots = Array.from({ length: count }, (_, i) => ({
       homeX: Math.random() * width,
@@ -31,7 +31,7 @@
   }
 
   function draw(time, elapsed) {
-    ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
+    ctx.clearRect(0, 0, width, height);
     const reach = linkDistance * 0.95;
     for (const dot of dots) {
       // Measure repulsion from the drifting anchor so a stationary cursor
@@ -75,7 +75,7 @@
   }
 
   function animate(now) {
-    if (now - lastTime >= 30) {
+    if (now - lastTime >= (pointer ? 32 : 65)) {
       draw(now / 1000, Math.min((now - lastTime) / 1000, 0.1));
       lastTime = now;
     }
@@ -85,7 +85,7 @@
   function syncMotion() {
     cancelAnimationFrame(frame);
     pointer = null;
-    if (document.hidden || reducedMotion.matches) return;
+    if (document.hidden || reducedMotion.matches || resumeTimer || !width) return;
     lastTime = performance.now();
     frame = requestAnimationFrame(animate);
   }
@@ -102,7 +102,18 @@
   document.documentElement.addEventListener("pointerleave", () => { pointer = null; });
   window.addEventListener("blur", () => { pointer = null; });
   document.addEventListener("visibilitychange", syncMotion);
+  // Keep the last frame during scrolling so the canvas doesn't compete with it.
+  window.addEventListener("scroll", () => {
+    if (!resumeTimer) cancelAnimationFrame(frame);
+    clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(() => {
+      resumeTimer = undefined;
+      syncMotion();
+    }, 160);
+  }, { passive: true });
   reducedMotion.addEventListener("change", syncMotion);
-  new ResizeObserver(resize).observe(canvas);
-  syncMotion();
+  new ResizeObserver(() => {
+    resize();
+    syncMotion();
+  }).observe(canvas);
 })();
