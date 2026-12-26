@@ -105,7 +105,14 @@ function createDuel() {
 }
 
 if (typeof module !== "undefined") module.exports = createDuel;
-else mountDuel();
+else {
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    mountDuel();
+  }, { rootMargin: "600px" });
+  observer.observe(document.querySelector("#game"));
+}
 
 function mountDuel() {
   const header = document.querySelector("#game header");
@@ -224,6 +231,10 @@ function mountDuel() {
     pull.hidden = true;
     fly.textContent = game.over ? "Play again" : "Play duel";
     reward.hidden = game.cuts !== game.goal;
+    if (!reward.hidden) {
+      document.querySelector("#island").classList.add("champion");
+      reward.textContent = "Gold kite unlocked on the island! See all eight projects ↑";
+    }
     if (!game.over) game = createDuel();
     render();
   }

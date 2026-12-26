@@ -8,9 +8,46 @@
       name="description"
       content="Divyanshu Sharma is a Software and AI Engineer in Jaipur working with .NET, Java, Python, Azure, agentic AI and spec-driven development."
     />
+    <link rel="preload" href="./assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="./assets/css/styles.css" />
+    <link rel="icon" href="./assets/icons/mark.svg" />
+    <link rel="stylesheet" href="./assets/css/portfolio.css" />
+    <meta property="og:title" content="Divyanshu Sharma — Software Engineer" />
+    <meta property="og:type" content="website" />
+    <meta property="og:description" content="Explore software projects, integration diagrams and engineering notes from Jaipur." />
+    <meta property="og:image" content="https://divyanshu157.github.io/portfolio/assets/images/jaipur.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"Person","name":"Divyanshu Sharma","jobTitle":"Software Engineer","worksFor":{"@type":"Organization","name":"Programmers.io"},"sameAs":["https://github.com/Divyanshu157","https://www.linkedin.com/in/divyanshu7860/"]}
+    </script>
   </head>
   <body id="top">
+    <svg class="earth" viewBox="0 0 600 600" aria-hidden="true">
+      <defs>
+        <radialGradient id="ocean">
+          <stop offset=".65" stop-color="#101b2d" stop-opacity=".2"/>
+          <stop offset=".97" stop-color="#195078" stop-opacity=".7"/>
+          <stop offset="1" stop-color="#88e1ff"/>
+        </radialGradient>
+        <clipPath id="globe"><circle cx="300" cy="300" r="282"/></clipPath>
+      </defs>
+      <g clip-path="url(#globe)" opacity=".55">
+        <circle cx="300" cy="300" r="282" fill="url(#ocean)" stroke="#9eeaff" stroke-width="2"/>
+        <image href="./assets/icons/earth.svg" width="600" height="600"/>
+        <g fill="none" stroke="#9adfff" stroke-opacity=".18" stroke-width=".65">
+          <ellipse cx="300" cy="300" rx="96.45" ry="282"/>
+          <ellipse cx="300" cy="300" rx="181.27" ry="282"/>
+          <ellipse cx="300" cy="300" rx="244.22" ry="282"/>
+          <path d="M300 18V582M0 300H600M0 203.55H600M0 118.73H600M0 55.78H600"/>
+        </g>
+      </g>
+      <text x="295" y="209" text-anchor="middle" fill="#c2edff" font-size="9" letter-spacing="1.6">INDIA</text>
+      <g transform="translate(281.7 172.3)" fill="#ffb454">
+        <circle class="pulse" r="6" fill="none" stroke="#ffc36e"/>
+        <circle r="3.5" stroke="#fff1cf" stroke-width="1.3"/>
+      </g>
+    </svg>
     <canvas id="network" aria-hidden="true"></canvas>
     <div class="bar">
       <nav>
@@ -33,14 +70,16 @@
             </g>
           </svg>
         </span>
-        <a href="#top" class="brand" aria-label="Divyanshu Sharma home">DS</a>
+        <a href="#top" class="brand" aria-label="Divyanshu home">Divyanshu</a>
+        <button id="commands" aria-label="⌘ K — Open commands and portfolio assistant" aria-keyshortcuts="Control+k Meta+k" title="Commands (Ctrl + K)">⌘ K</button>
+        <button id="theme" aria-label="Light theme" aria-pressed="false" title="Toggle light theme">☀</button>
         <button id="toggle" aria-expanded="false" aria-controls="links">
           Menu
         </button>
         <div id="links">
           <a href="#about">About</a><a href="#path">Experience</a
           ><a href="#work">Work</a><a href="#skills">Skills</a
-          ><a href="#proof">Credentials</a><a href="#game">Kite game</a>
+          ><a href="#proof">Credentials</a><a href="#game">Play</a>
         </div>
         <a class="contact" href="#contact">Contact ↗</a>
       </nav>
@@ -51,9 +90,12 @@
           <div class="location">Jaipur, India</div>
           <h1>Hi, I’m <span>Divyanshu</span><br />Sharma</h1>
           <div class="role">
-            <strong>Software Engineer</strong>
-            <strong>AI Engineer</strong>
-            <strong>Pharma Consultant</strong>
+            <span>I’m in</span>
+            <span class="fields">
+              <strong style="--letters:20">Software Engineering</strong>
+              <strong style="--letters:14">AI Engineering</strong>
+              <strong style="--letters:18">Pharma Consultancy</strong>
+            </span>
           </div>
           <p>
             I design and ship production software with .NET, Python and Azure.
@@ -64,43 +106,40 @@
             <a class="primary" href="#work">View My Work <span aria-hidden="true">→</span></a>
             <a href="mailto:divyanshusharma7860@gmail.com">Get in Touch <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="social">
+          <div class="social"><a href="./cv.html">Résumé ↗</a>
             <a href="https://github.com/Divyanshu157">GitHub ↗</a
             ><a href="https://www.linkedin.com/in/divyanshu7860/"
               >LinkedIn ↗</a
             >
-            <a href="https://leetcode.com/u/divyanshu157___/" target="_blank" rel="noopener noreferrer">LeetCode ↗</a>
+            <a href="https://leetcode.com/u/Divyanshu157__/" target="_blank" rel="noopener noreferrer">LeetCode ↗</a>
           </div>
         </div>
         <div class="orbit" aria-hidden="true">
-          <img src="./assets/images/jaipur.png" alt="" />
-          <i style="--a: 12deg"
-            ><svg viewBox="0 0 24 24">
-              <path d="M9 18l-6-6 6-6m6 0 6 6-6 6" /></svg></i
-          ><i style="--a: 72deg"
-            ><svg viewBox="0 0 24 24">
-              <path
-                d="M12 2v4M6 6h12q3 0 3 3v9H3V9q0-3 3-3M8 11v2m8-2v2M1 11v4m22-4v4"
-              /></svg></i
-          ><i style="--a: 132deg"
-            ><svg viewBox="0 0 24 24">
-              <path
-                d="M3 6a9 3 0 0 0 18 0 9 3 0 0 0-18 0v12a9 3 0 0 0 18 0V6M3 12a9 3 0 0 0 18 0"
-              /></svg></i
-          ><i style="--a: 192deg"
-            ><svg viewBox="0 0 24 24">
-              <path
-                d="M6 19a5 5 0 0 1-1-10 7 7 0 0 1 14 1 4.6 4.6 0 0 1-1 9Z"
-              /></svg></i
-          ><i style="--a: 252deg"
-            ><svg viewBox="0 0 24 24"><path d="M4 6l6 6-6 6m9 0h7" /></svg></i
-          ><i style="--a: 312deg"
-            ><svg viewBox="0 0 24 24">
-              <path d="M7 3h10v4h4v10h-4v4H7v-4H3V7h4Zm2 6h6v6H9Z" /></svg
-          ></i>
+          <img class="city" src="./assets/images/jaipur-448.jpg"
+            srcset="./assets/images/jaipur-448.jpg 448w, ./assets/images/jaipur-768.jpg 768w"
+            sizes="(max-width: 800px) min(53vw, 265px), min(28vw, 350px)"
+            alt="" fetchpriority="high" />
+          <div class="flight-path">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+              <polygon points="25,0 75,0 100,50 75,100 25,100 0,50"
+                fill="none" stroke="#ffe1a1" stroke-width="2" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <i style="--start: -3s"><img src="./assets/icons/python.svg" alt="" /></i>
+            <i style="--start: -9s"><img src="./assets/icons/azure.svg" alt="" /></i>
+            <i style="--start: -15s"><img src="./assets/icons/docker.svg" alt="" /></i>
+            <i style="--start: -21s"><img src="./assets/icons/git.svg" alt="" /></i>
+            <i style="--start: -27s"><img src="./assets/icons/csharp.svg" alt="" /></i>
+            <i style="--start: -33s"><img src="./assets/icons/java.svg" alt="" /></i>
+          </div>
         </div>
         <a class="scroll" href="#about" aria-label="Scroll to about">↓</a>
       </div>
+      <section id="impact" aria-label="Engineering impact">
+        <a href="#programmers"><strong>1,500+</strong>Employees supported by HRMS and IMS</a>
+        <a href="#work"><strong>8</strong>Project case studies</a>
+        <a href="#coding"><strong>544</strong>LeetCode problems solved</a>
+        <a href="#proof"><strong>8</strong>Credentials</a>
+      </section>
       <section id="about">
         <div class="about-heading">
           <div class="command" aria-hidden="true">01 &nbsp; <b>$</b> cat about.md</div>
@@ -108,10 +147,10 @@
         </div>
         <div>
           <p>
-            I’m Divyanshu, a software engineer based in Jaipur. I like building
-            features from the first sketch to deployment. At Programmers.ai,
-            that means designing .NET services, integrating external platforms
-            and tuning SQL queries as data grows.
+            I’m Divyanshu, a software engineer based in Jaipur. At Programmers.io,
+            I design .NET services, integrate external platforms and tune SQL
+            queries. My <a href="#industry-work">client work</a> spans
+            pharmaceutical forecasting and parcel delivery.
           </p>
           <p>
             I started out training machine learning models at Upflairs, then
@@ -145,7 +184,7 @@
               </li>
               <li>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V3h8v4M2 12q10 4 20 0M12 12v4"/></svg>
-                <a href="#path">Software Engineer at Programmers.ai</a>
+                <a href="#path">Software Engineer at Programmers.io</a>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5ZM6 11v6q6 5 12 0v-6M22 9v8"/></svg>
@@ -230,20 +269,49 @@
             <article>
               <small>Feb 2025 — Present</small>
               <h3>Software Engineer</h3>
-              <b>Programmers.ai</b>
+              <b>Programmers.io</b>
               <p>I deploy .NET services, implement authentication and tune SQL Server queries. My work on HRMS and IMS supported <strong>1,500+ employees</strong>.</p>
-              <span>Pat on the Back · Q2 &amp; Q3 2026</span>
+              <span><a href="#highlights">View awards and recognition ↓</a></span>
             </article>
           </li>
         </ol>
+        <div class="client-work" id="industry-work">
+          <h3>Client work at Programmers.io</h3>
+          <article>
+            <small>Life sciences</small>
+            <h4>Pharmaceutical forecasting</h4>
+            <p>I built forecasting models for a life sciences consulting team working with multiple pharmaceutical companies.</p>
+          </article>
+          <article>
+            <small>Logistics</small>
+            <h4>Multi-carrier parcel delivery</h4>
+            <p>I worked on software projects for a logistics provider that handles parcel deliveries through multiple shipping carriers.</p>
+          </article>
+        </div>
+      </section>
+      <section id="highlights" aria-labelledby="highlights-title">
+        <small>02A — Career highlights</small>
+        <h2 id="highlights-title">Awards &amp; <span>recognition</span></h2>
+        <div class="award-panel">
+          <svg viewBox="0 0 80 88" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3">
+            <path d="M19 9h42v17c0 18-12 28-21 28S19 44 19 26ZM19 16H6q0 24 18 24m37-24h13q0 24-18 24M40 54v14m-14 1h28l5 9H21z"/>
+            <path fill="currentColor" stroke="none" d="m40 17 4 9 10 1-8 7 2 10-8-5-9 5 3-10-8-7 10-1z"/>
+          </svg>
+          <div>
+            <h3>Recognition at Programmers.io</h3>
+            <p>I received the <strong>Pat on the Back Award</strong> in Q2 2026 and the <strong>Collaboration Champion</strong> award in Q3 2026.</p>
+            <a href="https://www.linkedin.com/in/divyanshu7860/" target="_blank" rel="noopener noreferrer">My LinkedIn profile ↗</a>
+          </div>
+        </div>
       </section>
       <section id="work" aria-labelledby="work-title">
         <small>03 — Work</small>
         <div class="credentials-heading">
           <h2 id="work-title">Selected <span>projects</span></h2>
-          <div class="carousel-controls">
+          <div class="carousel-controls" hidden>
             <span id="work-range"></span>
             <button id="prev-work" aria-label="Previous project" aria-controls="projects">←</button>
+            <button id="work-play" aria-label="Pause project slideshow" aria-controls="projects">Ⅱ</button>
             <button id="next-work" aria-label="Next project" aria-controls="projects">→</button>
           </div>
         </div>
@@ -254,7 +322,7 @@
               <div><h3>HRMS</h3><small>Human Resource Management System</small></div>
             </div>
             <div class="project-art">
-              <img src="./assets/projects/hrms.svg" alt="" width="360" height="200" />
+              <img loading="lazy" decoding="async" src="./assets/projects/hrms.svg" alt="" width="360" height="200" />
             </div>
             <p>I built HRMS features supporting <strong>1,500+ employees</strong> and integrated Azure Blob Storage so recruiters could store and retrieve résumés.</p>
             <ul aria-label="Tech stack"><li>C#</li><li>ASP.NET</li><li>Azure</li><li>SQL Server</li></ul>
@@ -268,7 +336,7 @@
               <div><h3>IMS</h3><small>Interview Management System</small></div>
             </div>
             <div class="project-art">
-              <img src="./assets/projects/verify.svg" alt="" width="360" height="200" />
+              <img loading="lazy" decoding="async" src="./assets/projects/verify.svg" alt="" width="360" height="200" />
             </div>
             <p>I integrated OnGrid into an interview management system serving <strong>1,500+ employees</strong>, so hiring teams could initiate candidate background checks.</p>
             <ul aria-label="Tech stack"><li>OnGrid</li><li>Service integration</li></ul>
@@ -282,7 +350,7 @@
               <div><h3>Book Recommender</h3><small>Machine learning</small></div>
             </div>
             <div class="project-art">
-              <img src="./assets/projects/books.svg" alt="" width="360" height="200" />
+              <img loading="lazy" decoding="async" src="./assets/projects/books.svg" alt="" width="360" height="200" />
             </div>
             <p>I built a Flask app that recommends similar books from reader ratings. A separate popularity list helps readers who don’t have a title in mind.</p>
             <ul aria-label="Tech stack"><li>Python</li><li>Flask</li><li>pandas</li><li>NumPy</li></ul>
@@ -296,7 +364,7 @@
               <div><h3>MeetMate</h3><small>Discord automation</small></div>
             </div>
             <div class="project-art">
-              <img src="./assets/projects/meet.svg" alt="" width="360" height="200" />
+              <img loading="lazy" decoding="async" src="./assets/projects/meet.svg" alt="" width="360" height="200" />
             </div>
             <p>I built a Discord bot to schedule Zoom and Google Meet calls, sync events with Google Calendar and save meeting minutes.</p>
             <ul aria-label="Tech stack"><li>Python</li><li>FastAPI</li><li>Discord</li></ul>
@@ -310,7 +378,7 @@
               <div><h3>Job Portal</h3><small>Web application</small></div>
             </div>
             <div class="project-art">
-              <img src="./assets/projects/jobs.svg" alt="" width="360" height="200" />
+              <img loading="lazy" decoding="async" src="./assets/projects/jobs.svg" alt="" width="360" height="200" />
             </div>
             <p>I built a Java job board where recruiters can post openings and candidates can browse listings. Spring MVC connects the forms to a service layer.</p>
             <ul aria-label="Tech stack"><li>Java</li><li>Spring Boot</li><li>JSP</li></ul>
@@ -324,7 +392,7 @@
               <div><h3>Bappa Art Studio</h3><small>Live storefront</small></div>
             </div>
             <div class="project-art">
-              <img src="./assets/projects/studio.svg" alt="" width="360" height="200" />
+              <img loading="lazy" decoding="async" src="./assets/projects/studio.svg" alt="" width="360" height="200" />
             </div>
             <p>I built a responsive gallery for a Jaipur sculpture studio. Visitors can browse marble sculptures and start a WhatsApp enquiry about a piece.</p>
             <ul aria-label="Tech stack"><li>React</li><li>TypeScript</li><li>Vite</li></ul>
@@ -338,7 +406,7 @@
               <div><h3>EduTrack</h3><small>Student records</small></div>
             </div>
             <div class="project-art">
-              <img src="./assets/projects/edu.svg" alt="" width="360" height="200" />
+              <img loading="lazy" decoding="async" src="./assets/projects/edu.svg" alt="" width="360" height="200" />
             </div>
             <p>I built an asynchronous service that validates student records and supports creating, reading, updating and deleting them in MongoDB.</p>
             <ul aria-label="Tech stack"><li>FastAPI</li><li>MongoDB</li><li>Motor</li></ul>
@@ -352,7 +420,7 @@
               <div><h3>Banking Console</h3><small>Console application</small></div>
             </div>
             <div class="project-art">
-              <img src="./assets/projects/bank.svg" alt="" width="360" height="200" />
+              <img loading="lazy" decoding="async" src="./assets/projects/bank.svg" alt="" width="360" height="200" />
             </div>
             <p>I built a Java console app with password checks and separate classes for deposits, withdrawals and balance enquiries.</p>
             <ul aria-label="Tech stack"><li>Java</li><li>OOP</li><li>CLI</li></ul>
@@ -360,6 +428,87 @@
               <a href="https://github.com/Divyanshu157/BankingManagmentSystem">View code ↗</a>
             </div>
           </article>
+        </div>
+      </section>
+      <section id="architecture">
+        <small>03A — System design</small>
+        <h2>Inside the <span>projects</span></h2>
+        <label for="system">Explore a workflow</label>
+        <select id="system"></select>
+        <button id="inspect" class="action">Read case study →</button>
+        <div id="diagram">
+          <h3 id="question"></h3>
+          <div id="flow" role="group" aria-label="Select a stage"></div>
+          <p id="stage" aria-live="polite"></p>
+          <small>Design considerations</small>
+          <p id="trade"></p>
+        </div>
+      </section>
+      <section id="skills">
+        <small>04 — Skills</small>
+        <h2>Tech <span>stack</span></h2>
+        <div class="skill-filters" role="group" aria-label="Filter tech stack" hidden>
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="frontend" aria-pressed="false">Frontend</button>
+          <button type="button" data-filter="backend" aria-pressed="false">Backend</button>
+          <button type="button" data-filter="databases" aria-pressed="false">Databases</button>
+          <button type="button" data-filter="cloud" aria-pressed="false">Cloud</button>
+          <button type="button" data-filter="languages" aria-pressed="false">Languages</button>
+          <button type="button" data-filter="tools" aria-pressed="false">Tools</button>
+          <button type="button" data-filter="concepts" aria-pressed="false">Concepts</button>
+        </div>
+        <div class="skill-group primary-stack">
+          <h3 class="tag">Primary Stack</h3>
+          <ul class="toolkit">
+            <li data-skills="backend languages"><img loading="lazy" decoding="async" src="./assets/icons/csharp.svg" alt="" />C#</li>
+            <li data-skills="backend"><img loading="lazy" decoding="async" src="./assets/icons/dotnetcore.svg" alt="" />.NET</li>
+            <li data-skills="backend concepts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>MVC</li>
+            <li data-skills="databases"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/></svg>Microsoft SQL Server</li>
+            <li data-skills="frontend"><svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="#61dafb"><ellipse cx="12" cy="12" rx="11" ry="4.2"/><ellipse cx="12" cy="12" rx="11" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="11" ry="4.2" transform="rotate(-60 12 12)"/><circle cx="12" cy="12" r="1.5" fill="#61dafb"/></g></svg>React</li>
+            <li data-skills="cloud"><img loading="lazy" decoding="async" src="./assets/icons/azure.svg" alt="" />Azure</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3 class="tag">Also Worked With</h3>
+          <ul class="toolkit">
+            <li data-skills="languages backend"><img loading="lazy" decoding="async" src="./assets/icons/java.svg" alt="" />Java</li>
+            <li data-skills="languages backend"><img loading="lazy" decoding="async" src="./assets/icons/python.svg" alt="" />Python</li>
+            <li data-skills="backend"><img loading="lazy" decoding="async" src="./assets/icons/fastapi.svg" alt="" />FastAPI</li>
+            <li data-skills="languages databases"><img loading="lazy" decoding="async" src="./assets/icons/sql.svg" alt="" />SQL</li>
+            <li data-skills="databases"><img loading="lazy" decoding="async" src="./assets/icons/mysql.svg" alt="" />MySQL</li>
+            <li data-skills="databases"><img loading="lazy" decoding="async" src="./assets/icons/mongodb.svg" alt="" />MongoDB</li>
+            <li data-skills="cloud"><img loading="lazy" decoding="async" src="./assets/icons/amazonwebservices.svg" alt="" />AWS</li>
+            <li data-skills="cloud"><img loading="lazy" decoding="async" src="./assets/icons/googlecloud.svg" alt="" />GCP</li>
+            <li data-skills="cloud tools"><img loading="lazy" decoding="async" src="./assets/icons/docker.svg" alt="" />Docker</li>
+            <li data-skills="tools"><img loading="lazy" decoding="async" src="./assets/icons/claudecode.svg" alt="" />Claude Code</li>
+            <li data-skills="tools"><img loading="lazy" decoding="async" src="./assets/icons/codex.svg" alt="" />Codex</li>
+            <li data-skills="tools"><img loading="lazy" decoding="async" src="./assets/icons/claude.svg" alt="" />Claude</li>
+            <li data-skills="tools"><img loading="lazy" decoding="async" src="./assets/icons/openai.svg" alt="" />OpenAI</li>
+            <li data-skills="tools"><img loading="lazy" decoding="async" src="./assets/icons/gemini.svg" alt="" />Gemini</li>
+            <li data-skills="tools"><img loading="lazy" decoding="async" src="./assets/icons/pytorch.svg" alt="" />PyTorch</li>
+            <li data-skills="tools"><img loading="lazy" decoding="async" src="./assets/icons/scikitlearn.svg" alt="" />scikit-learn</li>
+            <li data-skills="tools"><img loading="lazy" decoding="async" src="./assets/icons/opencv.svg" alt="" />OpenCV</li>
+            <li data-skills="tools"><img loading="lazy" decoding="async" src="./assets/icons/pandas.svg" alt="" />pandas</li>
+            <li data-skills="tools"><img loading="lazy" decoding="async" src="./assets/icons/numpy.svg" alt="" />NumPy</li>
+            <li data-skills="tools"><img loading="lazy" decoding="async" src="./assets/icons/anaconda.svg" alt="" />Anaconda</li>
+            <li data-skills="tools"><img loading="lazy" decoding="async" src="./assets/icons/jupyter.svg" alt="" />Jupyter</li>
+            <li data-skills="tools"><img loading="lazy" decoding="async" src="./assets/icons/git.svg" alt="" />Git</li>
+            <li data-skills="tools"><img loading="lazy" decoding="async" src="./assets/icons/github.svg" alt="" />GitHub</li>
+            <li data-skills="concepts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v4H5v4m7-4h7v4"/><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/></svg>DSA</li>
+            <li data-skills="concepts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h8v7H2zM14 14h8v7h-8zM6 10v8h8M10 6h8v8"/></svg>System Design</li>
+            <li data-skills="concepts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h14v20H5zM8 7h8M8 11h8M9 16l2 2 4-4"/></svg>Spec-driven Development</li>
+            <li data-skills="concepts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v13H3zM12 3v4M9 12v2m6-2v2M1 12v4m22-4v4"/></svg>Agentic AI</li>
+          </ul>
+        </div>
+      </section>
+      <section id="community">
+        <small>04A — Open source</small>
+        <h2>Public <span>contributions</span></h2>
+        <p id="coding"><a href="https://leetcode.com/u/Divyanshu157__/">544 solved on LeetCode ↗</a> · 160 easy, 327 medium, 57 hard <time datetime="2026-12-26">as of 26 Dec 2026</time></p>
+        <div id="activity">
+          <a href="https://github.com/Divyanshu157">GitHub activity ↗</a>
+          <p id="events" role="status">Explore public repositories and recent activity on GitHub.</p>
+          <div id="heat"></div><div id="repositories"></div>
         </div>
         <article class="contributions">
           <div>
@@ -382,63 +531,6 @@
             </div>
           </div>
         </article>
-      </section>
-      <section id="skills">
-        <small>04 — Skills</small>
-        <h2>Tech <span>stack</span></h2>
-        <div class="skill-filters" role="group" aria-label="Filter tech stack" hidden>
-          <button type="button" data-filter="all" aria-pressed="true">All</button>
-          <button type="button" data-filter="frontend" aria-pressed="false">Frontend</button>
-          <button type="button" data-filter="backend" aria-pressed="false">Backend</button>
-          <button type="button" data-filter="databases" aria-pressed="false">Databases</button>
-          <button type="button" data-filter="cloud" aria-pressed="false">Cloud</button>
-          <button type="button" data-filter="languages" aria-pressed="false">Languages</button>
-          <button type="button" data-filter="tools" aria-pressed="false">Tools</button>
-          <button type="button" data-filter="concepts" aria-pressed="false">Concepts</button>
-        </div>
-        <div class="skill-group primary-stack">
-          <h3 class="tag">Primary Stack</h3>
-          <ul class="toolkit">
-            <li data-skills="backend languages"><img src="./assets/icons/csharp.svg" alt="" />C#</li>
-            <li data-skills="backend"><img src="./assets/icons/dotnetcore.svg" alt="" />.NET</li>
-            <li data-skills="backend concepts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>MVC</li>
-            <li data-skills="databases"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/></svg>Microsoft SQL Server</li>
-            <li data-skills="frontend"><svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="#61dafb"><ellipse cx="12" cy="12" rx="11" ry="4.2"/><ellipse cx="12" cy="12" rx="11" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="11" ry="4.2" transform="rotate(-60 12 12)"/><circle cx="12" cy="12" r="1.5" fill="#61dafb"/></g></svg>React</li>
-            <li data-skills="cloud"><img src="./assets/icons/azure.svg" alt="" />Azure</li>
-          </ul>
-        </div>
-        <div class="skill-group">
-          <h3 class="tag">Also Worked With</h3>
-          <ul class="toolkit">
-            <li data-skills="languages backend"><img src="./assets/icons/java.svg" alt="" />Java</li>
-            <li data-skills="languages backend"><img src="./assets/icons/python.svg" alt="" />Python</li>
-            <li data-skills="backend"><img src="./assets/icons/fastapi.svg" alt="" />FastAPI</li>
-            <li data-skills="languages databases"><img src="./assets/icons/sql.svg" alt="" />SQL</li>
-            <li data-skills="databases"><img src="./assets/icons/mysql.svg" alt="" />MySQL</li>
-            <li data-skills="databases"><img src="./assets/icons/mongodb.svg" alt="" />MongoDB</li>
-            <li data-skills="cloud"><img src="./assets/icons/amazonwebservices.svg" alt="" />AWS</li>
-            <li data-skills="cloud"><img src="./assets/icons/googlecloud.svg" alt="" />GCP</li>
-            <li data-skills="cloud tools"><img src="./assets/icons/docker.svg" alt="" />Docker</li>
-            <li data-skills="tools"><img src="./assets/icons/claudecode.svg" alt="" />Claude Code</li>
-            <li data-skills="tools"><img src="./assets/icons/codex.svg" alt="" />Codex</li>
-            <li data-skills="tools"><img src="./assets/icons/claude.svg" alt="" />Claude</li>
-            <li data-skills="tools"><img src="./assets/icons/openai.svg" alt="" />OpenAI</li>
-            <li data-skills="tools"><img src="./assets/icons/gemini.svg" alt="" />Gemini</li>
-            <li data-skills="tools"><img src="./assets/icons/pytorch.svg" alt="" />PyTorch</li>
-            <li data-skills="tools"><img src="./assets/icons/scikitlearn.svg" alt="" />scikit-learn</li>
-            <li data-skills="tools"><img src="./assets/icons/opencv.svg" alt="" />OpenCV</li>
-            <li data-skills="tools"><img src="./assets/icons/pandas.svg" alt="" />pandas</li>
-            <li data-skills="tools"><img src="./assets/icons/numpy.svg" alt="" />NumPy</li>
-            <li data-skills="tools"><img src="./assets/icons/anaconda.svg" alt="" />Anaconda</li>
-            <li data-skills="tools"><img src="./assets/icons/jupyter.svg" alt="" />Jupyter</li>
-            <li data-skills="tools"><img src="./assets/icons/git.svg" alt="" />Git</li>
-            <li data-skills="tools"><img src="./assets/icons/github.svg" alt="" />GitHub</li>
-            <li data-skills="concepts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v4H5v4m7-4h7v4"/><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/></svg>DSA</li>
-            <li data-skills="concepts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h8v7H2zM14 14h8v7h-8zM6 10v8h8M10 6h8v8"/></svg>System Design</li>
-            <li data-skills="concepts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h14v20H5zM8 7h8M8 11h8M9 16l2 2 4-4"/></svg>Spec-driven Development</li>
-            <li data-skills="concepts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v13H3zM12 3v4M9 12v2m6-2v2M1 12v4m22-4v4"/></svg>Agentic AI</li>
-          </ul>
-        </div>
       </section>
       <section id="proof" aria-labelledby="credentials-title" aria-roledescription="carousel">
         <small>05 — Certifications</small>
@@ -471,13 +563,13 @@
                 href="./assets/certificates/az-900.pdf"
                 target="_blank"
                 rel="noopener"
-                aria-label="View Azure Fundamentals (AZ-900)"
+                aria-label="View certificate ↗ — Azure Fundamentals (AZ-900)"
                 >View certificate ↗</a
               >
               <a
                 href="./assets/certificates/az-900.pdf"
                 download
-                aria-label="Download Azure Fundamentals (AZ-900)"
+                aria-label="Download PDF ↓ — Azure Fundamentals (AZ-900)"
                 >Download PDF ↓</a
               >
             </div>
@@ -501,13 +593,13 @@
                 href="./assets/certificates/rhcsa.pdf"
                 target="_blank"
                 rel="noopener"
-                aria-label="View Certified System Administrator (RHCSA)"
+                aria-label="View certificate ↗ — Certified System Administrator (RHCSA)"
                 >View certificate ↗</a
               >
               <a
                 href="./assets/certificates/rhcsa.pdf"
                 download
-                aria-label="Download Certified System Administrator (RHCSA)"
+                aria-label="Download PDF ↓ — Certified System Administrator (RHCSA)"
                 >Download PDF ↓</a
               >
             </div>
@@ -531,13 +623,13 @@
                 href="./assets/certificates/salesforce-ai.pdf"
                 target="_blank"
                 rel="noopener"
-                aria-label="View AI Associate"
+                aria-label="View certificate ↗ — AI Associate"
                 >View certificate ↗</a
               >
               <a
                 href="./assets/certificates/salesforce-ai.pdf"
                 download
-                aria-label="Download AI Associate"
+                aria-label="Download PDF ↓ — AI Associate"
                 >Download PDF ↓</a
               >
             </div>
@@ -561,13 +653,13 @@
                 href="./assets/certificates/ai-900.pdf"
                 target="_blank"
                 rel="noopener"
-                aria-label="View Azure AI Fundamentals (AI-900)"
+                aria-label="View certificate ↗ — Azure AI Fundamentals (AI-900)"
                 >View certificate ↗</a
               >
               <a
                 href="./assets/certificates/ai-900.pdf"
                 download
-                aria-label="Download Azure AI Fundamentals (AI-900)"
+                aria-label="Download PDF ↓ — Azure AI Fundamentals (AI-900)"
                 >Download PDF ↓</a
               >
             </div>
@@ -591,13 +683,13 @@
                 href="./assets/certificates/oracle-java.pdf"
                 target="_blank"
                 rel="noopener"
-                aria-label="View Java Development on Oracle Cloud"
+                aria-label="View certificate ↗ — Java Development on Oracle Cloud"
                 >View certificate ↗</a
               >
               <a
                 href="./assets/certificates/oracle-java.pdf"
                 download
-                aria-label="Download Java Development on Oracle Cloud"
+                aria-label="Download PDF ↓ — Java Development on Oracle Cloud"
                 >Download PDF ↓</a
               >
             </div>
@@ -621,13 +713,13 @@
                 href="./assets/certificates/python.pdf"
                 target="_blank"
                 rel="noopener"
-                aria-label="View Python 3.4.3"
+                aria-label="View certificate ↗ — Python 3.4.3"
                 >View certificate ↗</a
               >
               <a
                 href="./assets/certificates/python.pdf"
                 download
-                aria-label="Download Python 3.4.3"
+                aria-label="Download PDF ↓ — Python 3.4.3"
                 >Download PDF ↓</a
               >
             </div>
@@ -651,13 +743,13 @@
                 href="./assets/certificates/advanced-cpp.pdf"
                 target="_blank"
                 rel="noopener"
-                aria-label="View Advanced C++"
+                aria-label="View certificate ↗ — Advanced C++"
                 >View certificate ↗</a
               >
               <a
                 href="./assets/certificates/advanced-cpp.pdf"
                 download
-                aria-label="Download Advanced C++"
+                aria-label="Download PDF ↓ — Advanced C++"
                 >Download PDF ↓</a
               >
             </div>
@@ -681,20 +773,51 @@
                 href="./assets/certificates/c-programming.jpg"
                 target="_blank"
                 rel="noopener"
-                aria-label="View Introduction to Programming in C"
+                aria-label="View certificate ↗ — Introduction to Programming in C"
                 >View certificate ↗</a
               >
               <a
                 href="./assets/certificates/c-programming.jpg"
                 download
-                aria-label="Download Introduction to Programming in C"
+                aria-label="Download JPG ↓ — Introduction to Programming in C"
                 >Download JPG ↓</a
               >
             </div>
           </article>
         </div>
       </section>
+      <section id="notes">
+        <small>05A — Field notes</small>
+        <h2>Engineering <span>notes</span></h2>
+        <details><summary>What if a meeting is created twice?</summary>
+          <p>A scheduling bot asks a provider to create a meeting. The provider succeeds, but the network drops before the bot receives the link. A retry looks harmless to the caller. To the provider, it can look like a second meeting.</p>
+          <p>One approach is to give each scheduling request a stable identifier. If the provider accepts an idempotency key, reuse it on retries. Otherwise, look up the original request before creating a new room. Save the meeting reference before adding the calendar entry so calendar failures can be retried separately.</p>
+          <p>A test I would write for MeetMate would simulate a lost response, repeat the command, and count the rooms and calendar entries. The expected result is one of each.</p>
+        </details>
+        <details><summary>How do you test a book recommender for new readers?</summary>
+          <p>The book recommender has two entry points. Readers with a title can find similar books. Everyone else can start with a popularity list. Measuring both with a single click rate would hide which route actually helps.</p>
+          <p>For the similarity route, hold out a rating from each returning reader and check how often that book appears in the first ten suggestions. Use only earlier ratings to build the list. Compare against a popularity baseline built from the same time window.</p>
+          <p>For new readers, track how many different titles get exposure. Ten near-identical bestsellers can attract clicks while giving a visitor very little to explore.</p>
+        </details>
+        <details><summary>When does a file upload actually succeed?</summary>
+          <p>A résumé can reach blob storage while the candidate record fails to update. The recruiter sees a failed upload, but the system still pays to store a file nobody can retrieve.</p>
+          <p>A useful design is to create a pending record, upload under a unique reference, then mark the record ready. A cleanup task can reconcile old pending records against storage. Give in-progress uploads a grace period so cleanup cannot race a slow connection.</p>
+          <p>The important acceptance test is retrieval. After an interrupted upload and a retry, an authorized recruiter should find exactly the intended version.</p>
+        </details>
+      </section>
       <section id="game">
+        <button id="island" hidden aria-pressed="false" title="Switch between day and night">
+          <svg viewBox="-110 -145 220 230" aria-hidden="true">
+            <circle cx="62" cy="-82" r="19" fill="#ffc46a"/>
+            <g id="island-prize">
+              <path d="M-43-67q-26-4-23-29" fill="none" stroke="#ffe7a6" stroke-width="2"/>
+              <path fill="#ffb454" d="M-65-132l20 16-20 24-20-24z"/>
+              <path fill="#ffe898" d="M-65-132v40l20-24z"/>
+            </g>
+          </svg>
+          <canvas id="blocks" width="440" height="460" aria-hidden="true"></canvas>
+          <span>Nightfall ☾</span>
+        </button>
         <small>06 — Playground</small>
         <h2>Jaipur <span>kite duel</span></h2>
         <p id="duel-help">Steer the gold kite with your mouse, a drag, or the arrow keys. Cross the rival’s string, then click, tap or press Space to pull before the ring fills. Cut eight kites to win.</p>
@@ -794,7 +917,7 @@
     </main>
     <footer id="contact">
       <div>
-        <h2>Let’s talk.</h2>
+        <h2><a class="work-together" href="mailto:divyanshusharma7860@gmail.com">Let’s work together ↗</a></h2>
         <a class="contact-email" href="mailto:divyanshusharma7860@gmail.com">
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
             <rect x="2" y="4" width="20" height="16" rx="3"/>
@@ -803,19 +926,19 @@
           divyanshusharma7860@gmail.com
         </a>
         <div class="coding-profiles">
-          <a href="https://leetcode.com/u/divyanshu157___/" target="_blank" rel="noopener noreferrer" aria-label="Current LeetCode profile">
+          <a href="https://leetcode.com/u/Divyanshu157__/" target="_blank" rel="noopener noreferrer" aria-label="LeetCode ↗ — original profile">
             <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
               <path d="M15 2 4 13a3 3 0 0 0 0 4l4 4a4 4 0 0 0 6 0l2-2M8 9q5-5 9 0l1 1"/>
               <path d="M11 15h10" stroke="var(--ink)"/>
             </svg>
             LeetCode ↗
           </a>
-          <a href="https://leetcode.com/u/Divyanshu157__/" target="_blank" rel="noopener noreferrer" aria-label="Earlier LeetCode profile">Earlier profile ↗</a>
+          <a href="https://leetcode.com/u/divyanshu157___/" target="_blank" rel="noopener noreferrer" aria-label="Current profile ↗ on LeetCode">Current profile ↗</a>
         </div>
       </div>
       <div class="contact-icons" role="group" aria-label="Social profiles">
         <a href="https://github.com/Divyanshu157" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener noreferrer">
-          <img src="./assets/icons/github.svg" alt="" />
+          <img loading="lazy" decoding="async" src="./assets/icons/github.svg" alt="" />
         </a>
         <a href="https://www.linkedin.com/in/divyanshu7860/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
@@ -841,11 +964,29 @@
           </svg>
         </a>
       </div>
-      <a href="#top">Back to top ↑</a>
+      <a class="back-top" href="#top">Back to top ↑</a>
     </footer>
+    <dialog id="study" aria-labelledby="study-title">
+      <form method="dialog"><button>Close ×</button></form>
+      <small>Project case study</small><h2 id="study-title"></h2>
+      <div id="outcome"></div><div id="study-flow"></div><div id="sources"></div>
+    </dialog>
+    <dialog id="palette" aria-labelledby="palette-title">
+      <form method="dialog"><button>Close ×</button></form>
+      <h2 id="palette-title">Explore the portfolio</h2>
+      <form id="terminal">
+        <label for="query">Type a command or ask about Divyanshu’s work</label>
+        <input id="query" maxlength="240" placeholder="Try “What did you build with Azure?”" autocomplete="off" autofocus />
+        <button class="action">Run ↵</button>
+      </form>
+      <p id="answer" role="status"></p><div id="choices"></div>
+    </dialog>
+    <script src="./assets/js/studies.js"></script>
+    <script src="./assets/js/tools.js"></script>
     <script src="./assets/js/kite.js"></script>
     <script src="./assets/js/navigation.js"></script>
-    <script src="./assets/js/certificates.js"></script>
+    <script src="./assets/js/carousels.js"></script>
     <script src="./assets/js/network.js"></script>
+    <script src="./assets/js/island.js"></script>
   </body>
 </html>

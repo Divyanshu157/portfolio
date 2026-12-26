@@ -36,3 +36,25 @@ Cut eight rival kites before losing three of your own. Press Escape to exit.
 - `tests/kite.test.cjs` contains the game checks loaded by `test.cjs`.
 - `scripts/serve.cjs` serves the public files on the local computer. Add new
   public asset paths to its routes when extending the site.
+
+## Portfolio features
+
+Press Ctrl+K or Command+K to search the portfolio, jump to a section, change the theme, or toggle developer mode. The command bar retrieves matching text locally. When a compatible browser already has its built-in language model available, it can also summarize relevant excerpts on device. No model download or external AI service is required.
+
+The eight case studies in assets/js/studies.js follow the order of the project cards. The system diagrams illustrate user-facing workflows. Design considerations describe possible failure scenarios and tests. They do not document private deployment details.
+
+The GitHub section loads public events and repositories on approach. GitHub may limit public requests. The timeline shows sampled events over 28 days, not total contributions. The LeetCode snapshot comes from the linked public profile. Update the figure in both the impact and community sections when refreshing the snapshot.
+
+The CV is a print-friendly HTML page assembled from the portfolio. Use the print button to save a PDF. The visual themes use locally hosted fonts. The globe uses Natural Earth 1:110m map data.
+
+## Testing and deployment
+
+Run these commands from the project root with Node.js 22 and npm.
+
+1. Run `npm ci` for development dependencies.
+2. Run `node test.cjs` for game checks.
+3. On Linux or macOS, run `npx playwright install chromium`. Windows tests use installed Chrome.
+4. Run `node tests/browser.cjs` for responsive layout, accessibility and interaction tests. This starts its own local server on port 8189 and uses sample GitHub responses.
+5. Run `node scripts/build.cjs` to prepare the public files in dist. Use a fresh output directory for release builds.
+
+The GitHub Actions workflow checks pull requests and pushes to main. Publishing is disabled by default. To publish, select GitHub Actions as the Pages source and set the repository variable PUBLISH_PORTFOLIO to true. Run the workflow on main. If you configure a custom domain, update the absolute Open Graph image URL. Only approved public material should be included in the HTML and build list.

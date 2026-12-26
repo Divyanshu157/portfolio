@@ -5,6 +5,19 @@ const links = Array.from(nav.querySelectorAll("a"));
 const sections = links.map(link => document.querySelector(link.hash));
 const compact = matchMedia("(max-width: 960px)");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const milestones = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    milestones.unobserve(entry.target);
+    if (!reduced.matches) {
+      entry.target.animate(
+        [{ opacity: .35, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }],
+        { duration: 450, easing: "ease-out", delay: entries.indexOf(entry) * 75, fill: "backwards" }
+      );
+    }
+  }
+}, { threshold: .12 });
+document.querySelectorAll(".timeline li").forEach(item => milestones.observe(item));
 let current = 0;
 let preview = null;
 let lastX;
@@ -62,10 +75,21 @@ for (const link of links) {
   link.addEventListener("blur", reset);
 }
 
+const hero = document.querySelector(".hero");
+new IntersectionObserver(([entry]) => {
+  hero.classList.toggle("offscreen", !entry.isIntersecting);
+}).observe(hero);
+
+let sectionTops = [];
+function measureSections() {
+  sectionTops = sections.map(section => section.getBoundingClientRect().top + scrollY);
+  highlightSection();
+  if (!compact.matches) moveCat();
+}
 function highlightSection() {
   let active = 0;
-  sections.forEach((section, i) => {
-    if (section.getBoundingClientRect().top <= 120) active = i;
+  sectionTops.forEach((top, i) => {
+    if (top <= scrollY + 120) active = i;
   });
   if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
     active = links.length - 1;
@@ -76,13 +100,17 @@ function highlightSection() {
     current = active;
     links[current].classList.add("active");
     links[current].setAttribute("aria-current", "location");
+    moveCat();
+  } else if (compact.matches) {
+    moveCat();
   }
-  moveCat();
 }
 window.addEventListener("scroll", highlightSection, { passive: true });
-window.addEventListener("resize", highlightSection);
+window.addEventListener("resize", measureSections);
+const layoutObserver = new ResizeObserver(measureSections);
+document.querySelectorAll("main > *, footer").forEach(section => layoutObserver.observe(section));
 compact.addEventListener("change", closeMenu);
-highlightSection();
+measureSections();
 
 const climb = document.querySelector(".climb");
 new IntersectionObserver(([entry]) => {
@@ -115,28 +143,3 @@ setInterval(() => {
   const index = links.length - 1 - Math.abs(links.length - 1 - step);
   moveCat(links[index], index / (links.length - 1));
 }, 3200);
-
-const gallery = document.querySelector("#projects");
-const projectCards = gallery.children;
-const workRange = document.querySelector("#work-range");
-function projectPosition() {
-  const stride = projectCards[1].offsetLeft - projectCards[0].offsetLeft;
-  const last = Math.round((gallery.scrollWidth - gallery.clientWidth) / stride);
-  return { stride, last, index: Math.round(gallery.scrollLeft / stride) };
-}
-function updateProjectRange() {
-  const { index, last } = projectPosition();
-  const total = projectCards.length;
-  const end = index + total - last;
-  workRange.textContent = (end === index + 1 ? end : (index + 1) + "–" + end) + " / " + total;
-}
-function shiftProject(step) {
-  const { stride, last, index } = projectPosition();
-  const next = (index + step + last + 1) % (last + 1);
-  gallery.scrollTo({ left: next * stride, behavior: reduced.matches ? "instant" : "smooth" });
-}
-document.querySelector("#prev-work").onclick = () => shiftProject(-1);
-document.querySelector("#next-work").onclick = () => shiftProject(1);
-gallery.addEventListener("scroll", updateProjectRange, { passive: true });
-new ResizeObserver(updateProjectRange).observe(gallery);
-updateProjectRange();

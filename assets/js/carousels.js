@@ -1,11 +1,14 @@
-(() => {
-  const track = document.querySelector("#badges");
+function setupCarousel(id, delay, label) {
+  const track = document.getElementById(id);
+  const controls = track.closest("section").querySelector(".carousel-controls");
+  const [previous, toggle, nextButton] = controls.querySelectorAll("button");
+  const range = controls.querySelector("span");
   const cards = Array.from(track.children);
-  const toggle = document.querySelector("#autoplay");
-  const range = document.querySelector("#certificate-range");
+  if (cards.length < 2) return;
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   let paused = motion.matches;
   let inView = false;
+  let hovering = false;
   let dragging = false;
   let direction = 1;
   let timer;
@@ -19,15 +22,20 @@
 
   function updateRange() {
     const { index, last } = position();
+    if (controls.hidden !== (last === 0)) {
+      controls.hidden = last === 0;
+      schedule();
+    }
     const end = index + cards.length - last;
     const first = index + 1;
-    range.textContent = (first === end ? first : first + "–" + end) + " / " + cards.length;
+    const label = (first === end ? first : first + "–" + end) + " / " + cards.length;
+    if (range.textContent !== label) range.textContent = label;
   }
 
   function schedule() {
     clearInterval(timer);
-    if (paused || !inView || dragging || document.hidden || track.matches(":focus-within")) return;
-    timer = setInterval(() => advance(), 3000);
+    if (controls.hidden || paused || hovering || !inView || dragging || document.hidden || track.matches(":focus-within")) return;
+    timer = setInterval(() => advance(), delay);
   }
 
   function advance(manualDirection) {
@@ -42,18 +50,25 @@
   function setPaused(value) {
     paused = value;
     toggle.textContent = paused ? "▶" : "Ⅱ";
-    toggle.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
+    toggle.setAttribute("aria-label", paused ? "Play " + label : "Pause " + label);
     schedule();
   }
 
-  document.querySelector("#proof .carousel-controls").hidden = false;
-  document.querySelector("#previous-certificate").onclick = () => advance(-1);
-  document.querySelector("#next-certificate").onclick = () => advance(1);
+  previous.onclick = () => advance(-1);
+  nextButton.onclick = () => advance(1);
   toggle.onclick = () => setPaused(!paused);
   motion.addEventListener("change", () => setPaused(motion.matches));
   track.addEventListener("scroll", updateRange, { passive: true });
   track.addEventListener("focusin", schedule);
   track.addEventListener("focusout", () => requestAnimationFrame(schedule));
+  track.addEventListener("pointerenter", event => {
+    hovering = event.pointerType === "mouse";
+    schedule();
+  });
+  track.addEventListener("pointerleave", () => {
+    hovering = false;
+    schedule();
+  });
   track.addEventListener("touchstart", () => {
     dragging = true;
     schedule();
@@ -72,4 +87,7 @@
   }).observe(track);
   setPaused(paused);
   updateRange();
-})();
+}
+
+setupCarousel("projects", 5000, "project slideshow");
+setupCarousel("badges", 3000, "certificate slideshow");
