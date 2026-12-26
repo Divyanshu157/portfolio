@@ -27,15 +27,6 @@ let browser;
   );
   await page.goto("http://127.0.0.1:8189/");
   await page.evaluate(() => document.fonts.ready);
-  if (process.env.PORTFOLIO_SCREENSHOTS) {
-    const folder = process.env.PORTFOLIO_SCREENSHOTS;
-    require("node:fs").mkdirSync(folder, {recursive:true});
-    for (const [device, width, height] of [["desktop",1440,900],["mobile",390,844]]) {
-      await page.setViewportSize({width,height});
-      await page.evaluate(() => document.querySelector(".city").decode());
-      await page.screenshot({path: folder + "/" + device + ".jpg",quality:85});
-    }
-  }
   assert.equal(await page.locator("#projects button").count(), 8);
   assert.equal(await page.locator("#system option").count(), 8);
   assert.deepEqual(
