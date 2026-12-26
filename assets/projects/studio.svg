@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#aa6943"/><stop offset="1" stop-color="#151627"/></linearGradient></defs>
+<rect x="0" y="0" width="360" height="200" rx="0" fill="url(#bg)"/><circle cx="35" cy="15" r="103" fill="#ffffff0a"/><circle cx="315" cy="196" r="120" fill="#ffffff09"/>
+<path d="M198 180V94Q198 31 257 18Q316 31 316 94V180Z" fill="#a55742"/><text x="26" y="86" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="600" fill="#fffaf1">Bappa</text><text x="26" y="114" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="600" fill="#fffaf1">Art Studio</text><text x="27" y="136" font-family="Segoe UI,Arial,sans-serif" font-size="10" font-weight="600" fill="#fed6ae">JAIPUR   /   MARBLE</text><path fill="#fff1d9" d="M235 72Q209 56 213 92Q216 109 235 103L226 124L213 142Q257 161 301 142L287 123L278 103Q305 111 301 77Q298 61 278 72L257 43Z"/><path fill="none" stroke="#b97758" stroke-width="4" d="M235 74Q249 84 249 103T264 121Q277 120 269 110M244 87h-5M269 87h5M237 70h42"/><path fill="#ffce89" d="M205 153h103v17H205Z"/>
+</svg>

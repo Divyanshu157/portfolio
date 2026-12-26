@@ -1,0 +1,12 @@
+# Local instructions, design references and private documents
+/AGENTS.md
+/Bugs/
+*resume*
+*Resume*
+*.pdf
+!assets/certificates/*.pdf
+*.docx
+.env*
+node_modules/
+.DS_Store
+Thumbs.db
